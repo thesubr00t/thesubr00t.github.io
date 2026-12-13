@@ -18,7 +18,7 @@ The site is built with [Jekyll](https://jekyllrb.com) 4 and deployed to GitHub P
 - [`_sass/`](_sass/): the styles, one file per part of the site
 - [`assets/`](assets/): everything the pages load
   - [`css/main.scss`](assets/css/main.scss): the stylesheet, built by Jekyll from the parts in [`_sass/`](_sass/)
-  - [`script.js`](assets/script.js): the headline that strikes out words when you tap "simple"
+  - [`js/headline.js`](assets/js/headline.js): the headline that strikes out words when you tap "simple"
   - [`fonts/`](assets/fonts/): the two self-hosted fonts and their licences
   - [`icons/`](assets/icons/): the favicons
   - `og-image.png`: the link preview image
