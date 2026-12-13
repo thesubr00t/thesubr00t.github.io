@@ -19,41 +19,15 @@ person: true
 <section class="wrap" aria-labelledby="how">
   <h2 class="label" id="how"># how I work</h2>
   <ul>
+    {%- for p in site.data.principles %}
     <li>
       <div class="what">
-        <del class="old"><span class="sr-only">Not: </span>Reach for a new tool</del>
-        <h3>Understand the problem<span class="dot">.</span></h3>
+        <del class="old"><span class="sr-only">Not: </span>{{ p.not }}</del>
+        <h3>{{ p.title }}<span class="dot">.</span></h3>
       </div>
-      <p>I start by asking what has to change for the user. Sometimes the right answer is no new code.</p>
+      <p>{{ p.summary }}</p>
     </li>
-    <li>
-      <div class="what">
-        <del class="old"><span class="sr-only">Not: </span>Add another layer</del>
-        <h3>Choose boring<span class="dot">.</span></h3>
-      </div>
-      <p>Rails conventions and a monolith first. New tools and layers have to earn their place.</p>
-    </li>
-    <li>
-      <div class="what">
-        <del class="old"><span class="sr-only">Not: </span>Rewrite it all</del>
-        <h3>Take small steps<span class="dot">.</span></h3>
-      </div>
-      <p>Upgrades and refactors ship in pieces that can be checked and rolled back.</p>
-    </li>
-    <li>
-      <div class="what">
-        <del class="old"><span class="sr-only">Not: </span>Optimize on a hunch</del>
-        <h3>Measure first<span class="dot">.</span></h3>
-      </div>
-      <p>I look for the slow part before fixing it, and check that the fix worked.</p>
-    </li>
-    <li>
-      <div class="what">
-        <del class="old"><span class="sr-only">Not: </span>Be clever</del>
-        <h3>Write to be read<span class="dot">.</span></h3>
-      </div>
-      <p>Clear names, useful tests and reviews that teach, so the team doesn’t depend on me.</p>
-    </li>
+    {%- endfor %}
   </ul>
 </section>
 

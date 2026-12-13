@@ -1,0 +1,21 @@
+# The five principles shown on the home page.
+
+- title: Understand the problem
+  not: Reach for a new tool
+  summary: I start by asking what has to change for the user. Sometimes the right answer is no new code.
+
+- title: Choose boring
+  not: Add another layer
+  summary: Rails conventions and a monolith first. New tools and layers have to earn their place.
+
+- title: Take small steps
+  not: Rewrite it all
+  summary: Upgrades and refactors ship in pieces that can be checked and rolled back.
+
+- title: Measure first
+  not: Optimize on a hunch
+  summary: I look for the slow part before fixing it, and check that the fix worked.
+
+- title: Write to be read
+  not: Be clever
+  summary: Clear names, useful tests and reviews that teach, so the team doesn’t depend on me.
