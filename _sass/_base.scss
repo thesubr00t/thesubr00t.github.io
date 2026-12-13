@@ -1,4 +1,6 @@
-// Fonts, colours, page width, links, header and footer
+@use "tokens";
+
+// Fonts, colours, page width, links, lists, header and footer
 
 @font-face {
   font-family: "Bricolage Grotesque";
@@ -51,6 +53,14 @@ a {
   outline-offset: 4px;
 }
 
+// Lists carry their own markers, where they have any
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -93,7 +103,7 @@ footer.wrap {
 }
 
 // On phones, the "since" line goes under the copyright instead of after it
-@media (max-width: 600px) {
+@media (max-width: tokens.$mobile) {
   footer .sep {
     display: none;
   }

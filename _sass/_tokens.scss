@@ -1,0 +1,17 @@
+// Shared values and type styles. Outputs no CSS of its own.
+
+// Phones and small tablets
+$mobile: 600px;
+
+// The big, tight headings: the home headline, the principle titles, "Say hello."
+@mixin display {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+// The small grey mono labels: the kicker, "# how I work", the principle numbers
+@mixin label($weight: 400) {
+  font: $weight 14px/1.6 var(--mono);
+  color: var(--muted);
+}

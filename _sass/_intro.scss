@@ -1,8 +1,7 @@
+@use "tokens";
 @use "pen";
 
 // The top of each page: kicker, headline and lead sentence
-
-$mobile: 600px;
 
 // Where the "simple" button hangs from: its top-left corner
 $pivot: 3% 10%;
@@ -14,16 +13,13 @@ $pivot: 3% 10%;
 
 .kicker {
   margin: 0 0 28px;
-  font: 14px/1.6 var(--mono);
-  color: var(--muted);
+  @include tokens.label;
 }
 
 h1 {
   margin: 0;
   font-size: clamp(46px, 11.4vw, 140px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  @include tokens.display;
 
   // Crossed-out words get a pen stroke; data-stroke gives neighbouring words a different one
   del,
@@ -97,7 +93,7 @@ h1 {
   // Lifting the word straight, on hover or once tapped
   transition: transform 0.25s ease-out;
 
-  @media (max-width: $mobile) {
+  @media (max-width: tokens.$mobile) {
     --hang: 3deg;
   }
 
@@ -160,7 +156,7 @@ h1 {
 }
 
 // On small screens, the location goes on its own line under the name
-@media (max-width: $mobile) {
+@media (max-width: tokens.$mobile) {
   .sep {
     display: none;
   }

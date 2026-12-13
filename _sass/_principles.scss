@@ -1,24 +1,21 @@
+@use "tokens";
+
 // The "how I work" list on the home page
 
 h2.label {
   margin: 0 0 16px;
-  font: 500 14px/1.6 var(--mono);
-  color: var(--muted);
+  @include tokens.label(500);
 }
 
-ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 8px 40px;
-  padding: 22px 0;
-  border-top: 1px solid var(--rule);
+.principles {
+  > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 40px;
+    padding: 22px 0;
+    border-top: 1px solid var(--rule);
+  }
 
   p {
     flex: 1 1 360px;
@@ -26,6 +23,14 @@ li {
     font-size: 19px;
     line-height: 1.5;
     color: var(--muted);
+  }
+
+  h3 {
+    margin: 6px 0 0;
+    font-size: clamp(32px, 4.6vw, 54px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -44,12 +49,4 @@ li {
   border-top: 1px solid var(--rule);
   font-size: 19px;
   font-weight: 700;
-}
-
-h3 {
-  margin: 6px 0 0;
-  font-size: clamp(32px, 4.6vw, 54px);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
 }

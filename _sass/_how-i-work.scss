@@ -1,3 +1,4 @@
+@use "tokens";
 @use "pen";
 
 // The how I work page
@@ -17,15 +18,9 @@ h1.stack del {
 .toc {
   margin-top: 48px;
 
-  ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
+  // A line above each entry, like the rows of the home page list
   li {
-    display: block;
-    padding: 0;
+    border-top: 1px solid var(--rule);
   }
 
   a {
@@ -41,8 +36,7 @@ h1.stack del {
 
   .n {
     width: 2ch;
-    font: 14px/1.6 var(--mono);
-    color: var(--muted);
+    @include tokens.label;
   }
 }
 
@@ -54,16 +48,13 @@ h1.stack del {
   .label {
     margin: 0;
     padding-top: 56px;
-    font: 14px/1.6 var(--mono);
-    color: var(--muted);
+    @include tokens.label;
   }
 
   h2 {
     margin: 12px 0 0;
     font-size: clamp(40px, 7vw, 88px);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.045em;
+    @include tokens.display;
   }
 
   .lead {
@@ -91,11 +82,6 @@ h1.stack del {
   .practice {
     max-width: $measure;
     margin-top: 40px;
-
-    li {
-      display: block;
-      font-size: 17px;
-    }
   }
 }
 
@@ -105,11 +91,6 @@ h1.stack del {
   gap: 32px;
   max-width: $measure;
   margin-top: 40px;
-
-  li {
-    display: block;
-    font-size: 17px;
-  }
 }
 
 // Bullets instead of the home page's lines
@@ -117,7 +98,6 @@ h1.stack del {
 .cols li {
   position: relative;
   padding: 6px 0 6px 22px;
-  border-top: 0;
   text-wrap: pretty;
 
   // A small red dot, like the one that ends each heading
@@ -175,9 +155,7 @@ h1.stack del {
 .practice h3,
 .example h3 {
   margin: 0 0 8px;
-  font: 500 14px/1.6 var(--mono);
-  color: var(--muted);
-  letter-spacing: 0;
+  @include tokens.label(500);
 }
 
 .example {

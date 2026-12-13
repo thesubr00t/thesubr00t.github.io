@@ -1,3 +1,5 @@
+@use "tokens";
+
 // The red "Say hello." block
 
 .hello {
@@ -9,9 +11,7 @@
   h2 {
     margin: 0 0 16px;
     font-size: clamp(56px, 11vw, 140px);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.045em;
+    @include tokens.display;
   }
 }
 
