@@ -102,13 +102,14 @@ footer.wrap {
   color: var(--muted);
 }
 
-// On phones, the "since" line goes under the copyright instead of after it
+// On phones, a part marked own-line goes under the rest, without the " · " before it:
+// the location in the kicker, the "since" line in the footer
 @media (max-width: tokens.$mobile) {
-  footer .sep {
+  .sep:has(+ .own-line) {
     display: none;
   }
 
-  footer .since {
+  .own-line {
     display: block;
   }
 }
