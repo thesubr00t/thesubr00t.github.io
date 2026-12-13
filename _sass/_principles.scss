@@ -38,6 +38,14 @@ li {
   font: 15px/1.5 var(--mono);
 }
 
+.more {
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  font-size: 19px;
+  font-weight: 700;
+}
+
 h3 {
   margin: 6px 0 0;
   font-size: clamp(32px, 4.6vw, 54px);

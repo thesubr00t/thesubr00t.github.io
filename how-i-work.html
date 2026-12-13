@@ -1,0 +1,79 @@
+---
+layout: default
+title: How I work · Oussama Issaoui
+description: "What I think makes a Rails team successful: understand the problem, choose boring, take small steps, measure first, write to be read."
+og_description: What I think makes a Rails team successful, and my part in it.
+og_type: article
+permalink: /how-i-work/
+---
+<section class="intro wrap">
+  <p class="kicker">Oussama Issaoui · Senior Rails developer</p>
+  <h1 class="stack"><del aria-hidden="true">10x developers</del> Good teams<span class="dot">.</span></h1>
+  <p class="lead">What I think makes a Rails team successful, and the part I play in it as a senior or lead developer.</p>
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      {%- for p in site.data.principles %}
+      <li><a href="#{{ p.id }}"><span class="n">0{{ forloop.index }}</span>{{ p.title }}</a></li>
+      {%- endfor %}
+      <li><a href="#role"><span class="n">06</span>My role</a></li>
+    </ol>
+  </nav>
+</section>
+{% for p in site.data.principles %}
+<section class="principle wrap" id="{{ p.id }}" aria-labelledby="{{ p.id }}-title">
+  <p class="label"><span class="n">0{{ forloop.index }}</span><span class="sep" aria-hidden="true"> — </span><del><span class="sr-only">Not: </span>{{ p.not }}</del></p>
+  <h2 id="{{ p.id }}-title">{{ p.title }}<span class="dot">.</span></h2>
+  <p class="lead">{{ p.summary }}</p>
+  <blockquote class="why">
+    <p>{{ p.why }}</p>
+  </blockquote>
+  <div class="practice">
+    <h3># in practice</h3>
+    <ul>
+      {%- for item in p.practice %}
+      <li>{{ item }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- if p.example %}
+  <div class="example">
+    <h3># example</h3>
+    <p>{{ p.example.context }}</p>
+    <p>{{ p.example.action }}</p>
+    <p class="result">{{ p.example.result }}<span class="dot">.</span></p>
+  </div>
+  {%- endif %}
+</section>
+{% endfor %}
+<section class="principle role wrap" id="role" aria-labelledby="role-title">
+  <p class="label"><span class="n">06</span></p>
+  <h2 id="role-title">My role<span class="dot">.</span></h2>
+  <p class="lead">As a senior or lead developer, my job is to make these habits the team’s own, not to be the person everything goes through.</p>
+  <div class="cols">
+    <div>
+      <h3># leading by example</h3>
+      <ul>
+        <li>Small pull requests, written reasons and daily releases, starting with my own work.</li>
+        <li>Problems raised early, with options and a recommendation.</li>
+        <li>Decisions in writing, in the ticket or the pull request.</li>
+      </ul>
+    </div>
+    <div>
+      <h3># growing the team</h3>
+      <ul>
+        <li>Reviews the same day, with the reasons explained.</li>
+        <li>Pairing on the hard parts instead of taking them over.</li>
+        <li>Everyone deploys their own reviewed and approved work, not only the seniors.</li>
+      </ul>
+    </div>
+    <div>
+      <h3># making myself replaceable</h3>
+      <ul>
+        <li>Setup docs and README kept up to date.</li>
+        <li>Context lives in tickets and pull requests, not in someone’s head.</li>
+        <li>Code the team knows, because they reviewed every change.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% include hello.html %}

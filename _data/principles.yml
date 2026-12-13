@@ -1,21 +1,57 @@
-# The five principles shown on the home page.
+# The five principles, shown short on the home page and in full on /how-i-work/.
+# Each one can get an optional example:
+#   example:
+#     context: One line about the project
+#     action: What we did, in one or two sentences
+#     result: The result in one line
 
-- title: Understand the problem
+- id: understand
+  title: Understand the problem
   not: Jump to the code
   summary: We start by asking what has to change for the user. Sometimes the right answer is no new code.
+  practice:
+    - Ask the product owner who the feature is for and what they need, before reading the code.
+    - Write the problem down in the ticket, or in a short proposal for bigger changes, and agree on it before writing code.
+    - Check whether an existing feature, a setting or a simpler change already solves it.
+    - Reproduce the bug before trying to fix it.
+  why: "Every line of code is a line someone has to maintain. The cheapest feature is the one we didn’t need to build."
 
-- title: Choose boring
+- id: boring
+  title: Choose boring
   not: Add another layer
   summary: Rails conventions and a monolith first. New tools and layers have to earn their place.
+  practice:
+    - Rails’ built-in tools first (Hotwire, Active Job, Solid Queue) before a new gem or service.
+    - Every new gem or service comes with a written reason in the pull request.
+    - Remove unused gems and dead code as part of everyday work. Refactoring is continuous, not a separate project.
+  why: "Every new tool is one more thing to learn, upgrade and debug. Rails already solves most of our problems, so the team’s time goes into the product."
 
-- title: Take small steps
+- id: small-steps
+  title: Take small steps
   not: Rewrite it all
   summary: Upgrades and refactors ship in pieces that can be checked and rolled back.
+  practice:
+    - Big changes are split into small, atomic pull requests, each one easy to review in one sitting.
+    - Feature flags, so new code ships turned off and can be switched on, or back off, without a deploy.
+    - At least one release a day, so each step is in production before the next one builds on it.
+  why: "Big releases fail in big ways. Small ones fail in small ways, and the team keeps shipping while the change happens."
 
-- title: Measure first
+- id: measure
+  title: Measure first
   not: Optimize on a hunch
   summary: We find the slow part before fixing it, and check that the fix worked.
+  practice:
+    - Find the slow part with the APM and EXPLAIN on the queries before changing any code.
+    - Fix the biggest slow part first, not everything at once.
+    - Check the APM after the deploy to confirm the gain.
+  why: "The slow part is rarely where we expect it. Measuring shows where the time really goes, and proves the fix helped."
 
-- title: Write to be read
+- id: readable
+  title: Write to be read
   not: Be clever
   summary: Clear names, useful tests and reviews that teach, so the team doesn’t depend on any one person.
+  practice:
+    - Rails conventions for names and structure, and unclear names get renamed in review.
+    - RSpec request and system tests for what the user sees, and unit tests for the logic underneath.
+    - Review comments that explain why, not only what.
+  why: "Code is read far more often than it’s written. When it’s clear, anyone on the team can change it without waiting for the person who wrote it."

@@ -1,0 +1,216 @@
+// The how I work page
+
+// One width for the summary, the callout and the list, so they share a right edge
+$measure: 720px;
+
+h1.stack del {
+  display: block;
+  margin-bottom: 0.1em;
+  font-size: 0.5em;
+  text-decoration-thickness: 0.09em;
+}
+
+.toc {
+  margin-top: 48px;
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: block;
+    padding: 0;
+  }
+
+  a {
+    display: flex;
+    gap: 24px;
+    align-items: baseline;
+    padding: 12px 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .n {
+    width: 2ch;
+    font: 14px/1.6 var(--mono);
+    color: var(--muted);
+  }
+}
+
+.principle {
+  padding-bottom: 56px;
+  // A 1px line along the top of the content, so it lines up with the text
+  background: linear-gradient(var(--rule), var(--rule)) content-box top / 100% 1px no-repeat;
+
+  .label {
+    margin: 0;
+    padding-top: 56px;
+    font: 14px/1.6 var(--mono);
+    color: var(--muted);
+  }
+
+  h2 {
+    margin: 12px 0 0;
+    font-size: clamp(40px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .lead {
+    max-width: $measure;
+    margin-top: 24px;
+    font-size: 22px;
+    text-wrap: pretty;
+  }
+
+  // Why it matters, as a callout under the summary
+  .why {
+    max-width: $measure;
+    margin: 32px 0 0;
+    padding: 4px 0 4px 24px;
+    border-left: 3px solid var(--red);
+
+    p {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+  }
+
+  .practice {
+    max-width: $measure;
+    margin-top: 40px;
+
+    li {
+      display: block;
+      font-size: 17px;
+    }
+  }
+}
+
+// The My role groups, one under another like the practice lists
+.cols {
+  display: grid;
+  gap: 32px;
+  max-width: $measure;
+  margin-top: 40px;
+
+  li {
+    display: block;
+    font-size: 17px;
+  }
+}
+
+// Bullets instead of the home page's lines
+.practice li,
+.cols li {
+  position: relative;
+  padding: 6px 0 6px 22px;
+  border-top: 0;
+  text-wrap: pretty;
+
+  // A small red dot, like the one that ends each heading
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(6px + 0.8em - 3px);
+    left: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+}
+
+// On wide screens the number and the struck-out habit move into a left
+// margin, so the page uses its width while the text keeps its line length
+@media (min-width: 960px) {
+  .principle {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+
+    > * {
+      grid-column: 2;
+    }
+
+    .label {
+      grid-row: 1;
+      grid-column: 1;
+      // Lines the number up with the top of the heading
+      padding-top: 70px;
+
+      .n {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .sep {
+        display: none;
+      }
+    }
+
+    h2 {
+      grid-row: 1;
+      margin-top: 56px;
+      font-size: clamp(40px, 5.8vw, 76px);
+    }
+  }
+}
+
+// Shared by the list headings and the example box
+.cols h3,
+.practice h3,
+.example h3 {
+  margin: 0 0 8px;
+  font: 500 14px/1.6 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.example {
+  margin-top: 40px;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--ink);
+  color: var(--paper);
+
+  h3 {
+    color: #b9aca6;
+  }
+
+  p {
+    margin: 0 0 8px;
+    max-width: 720px;
+    font-size: 19px;
+  }
+
+  .result {
+    margin: 16px 0 0;
+    font-size: clamp(24px, 3.6vw, 36px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .dot {
+    color: #ff5a6e;
+  }
+}
+
+// "My role" is about me, not a principle: a red line sets it apart
+.role {
+  background-image: linear-gradient(var(--red), var(--red));
+  background-size: 100% 3px;
+
+  .label {
+    color: var(--red);
+  }
+}
