@@ -149,12 +149,6 @@ h1 {
   line-height: 1.4;
 }
 
-.since {
-  margin: 6px 0 0;
-  font-size: 18px;
-  color: var(--muted);
-}
-
 // On small screens, the location goes on its own line under the name
 @media (max-width: $mobile) {
   .sep {

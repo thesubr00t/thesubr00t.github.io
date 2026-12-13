@@ -92,6 +92,17 @@ footer.wrap {
   color: var(--muted);
 }
 
+// On phones, the "since" line goes under the copyright instead of after it
+@media (max-width: 600px) {
+  footer .sep {
+    display: none;
+  }
+
+  footer .since {
+    display: block;
+  }
+}
+
 del {
   color: var(--cut);
   text-decoration: line-through var(--red);
