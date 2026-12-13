@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thesubr00t.github.io/sitemap.xml
+Sitemap: https://thesubroot.com/sitemap.xml
