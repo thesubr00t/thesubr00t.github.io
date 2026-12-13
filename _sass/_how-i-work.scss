@@ -1,3 +1,5 @@
+@use "pen";
+
 // The how I work page
 
 // One width for the summary, the callout and the list, so they share a right edge
@@ -5,9 +7,11 @@ $measure: 720px;
 
 h1.stack del {
   display: block;
+  width: fit-content;
   margin-bottom: 0.1em;
   font-size: 0.5em;
-  text-decoration-thickness: 0.09em;
+  @include pen.strike;
+  @include pen.stroke(3);
 }
 
 .toc {

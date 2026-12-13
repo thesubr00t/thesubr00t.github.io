@@ -1,3 +1,5 @@
+@use "pen";
+
 // The top of each page: kicker, headline and lead sentence
 
 $mobile: 600px;
@@ -23,14 +25,22 @@ h1 {
   line-height: 1;
   letter-spacing: -0.045em;
 
+  // Crossed-out words get a pen stroke; data-stroke gives neighbouring words a different one
   del,
   .is-cut {
-    text-decoration-thickness: 0.09em;
+    @include pen.strike;
   }
 
   .is-cut {
     color: var(--cut);
-    text-decoration: line-through var(--red);
+  }
+
+  [data-stroke="2"] {
+    @include pen.stroke(2);
+  }
+
+  [data-stroke="3"] {
+    @include pen.stroke(3);
   }
 }
 
