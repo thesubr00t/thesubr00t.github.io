@@ -1,116 +1,60 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f1ea">
-  <title>Oussama Issaoui, senior Rails developer</title>
-  <meta name="description" content="Senior Rails developer in Marseille. I help teams keep their apps easy to change.">
-  <link rel="canonical" href="https://thesubroot.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://thesubroot.com/">
-  <meta property="og:title" content="Oussama Issaoui, senior Rails developer">
-  <meta property="og:description" content="I help teams keep their apps easy to change.">
-  <meta property="og:image" content="https://thesubroot.com/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="I build simple Rails apps. Oussama Issaoui, thesubroot.com.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-  <meta name="application-name" content="Oussama Issaoui">
-  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/fira-code-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/script.js" defer></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Oussama Issaoui",
-    "alternateName": "thesubr00t",
-    "url": "https://thesubroot.com/",
-    "jobTitle": "Senior Rails developer",
-    "description": "Senior Rails developer in Marseille. I help teams keep their apps easy to change.",
-    "email": "mailto:hello@thesubroot.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Marseille", "addressCountry": "FR" },
-    "sameAs": [
-      "https://github.com/thesubr00t",
-      "https://www.linkedin.com/in/oussama-issaoui"
-    ],
-    "knowsAbout": ["Ruby on Rails", "Ruby", "Web applications", "Rails upgrades", "Refactoring"]
-  }
-  </script>
-</head>
-<body>
-  <header class="wrap">
-    <span>thesubr00t</span>
-    <nav><a href="https://github.com/thesubr00t">GitHub</a><a href="https://www.linkedin.com/in/oussama-issaoui">LinkedIn</a></nav>
-  </header>
+---
+layout: default
+title: Oussama Issaoui, senior Rails developer
+description: Senior Rails developer in Marseille. I help teams keep their apps easy to change.
+og_description: I help teams keep their apps easy to change.
+script: true
+person: true
+---
+<section class="intro wrap">
+  <p class="kicker">Oussama Issaoui · Senior Rails developer<span class="sep"> · </span><span class="loc">Marseille, remote</span></p>
+  <h1><span class="sr-only" id="sentence">I build simple Rails apps.</span><span aria-hidden="true">I <span data-cut="3">build</span> <del>scalable,</del> <del>cutting-edge</del></span>
+    <button type="button" id="more" data-cut="2" aria-label="Simplify this sentence">simple</button>
+    <span aria-hidden="true"><span class="nowrap"><span data-cut="1">Rails</span> <span data-cut="3">apps</span></span><span class="add" id="last" hidden> simplify</span>.</span></h1>
+  <p class="sr-only" role="status" id="status"></p>
+  <p class="lead">I help teams keep their apps easy to change.</p>
+  <p class="since">Building for the web since 2010.</p>
+</section>
 
-  <main>
-    <section class="intro wrap">
-      <p class="kicker">Oussama Issaoui · Senior Rails developer<span class="sep"> · </span><span class="loc">Marseille, remote</span></p>
-      <h1><span class="sr-only" id="sentence">I build simple Rails apps.</span><span aria-hidden="true">I <span data-cut="3">build</span> <del>scalable,</del> <del>cutting-edge</del></span>
-        <button type="button" id="more" data-cut="2" aria-label="Simplify this sentence">simple</button>
-        <span aria-hidden="true"><span class="nowrap"><span data-cut="1">Rails</span> <span data-cut="3">apps</span></span><span class="add" id="last" hidden> simplify</span>.</span></h1>
-      <p class="sr-only" role="status" id="status"></p>
-      <p class="lead">I help teams keep their apps easy to change.</p>
-      <p class="since">Building for the web since 2010.</p>
-    </section>
-
-    <section class="wrap" aria-labelledby="how">
-      <h2 class="label" id="how"># how I work</h2>
-      <ul>
-        <li>
-          <div class="what">
-            <del class="old"><span class="sr-only">Not: </span>Reach for a new tool</del>
-            <h3>Understand the problem<span class="dot">.</span></h3>
-          </div>
-          <p>I start by asking what has to change for the user. Sometimes the right answer is no new code.</p>
-        </li>
-        <li>
-          <div class="what">
-            <del class="old"><span class="sr-only">Not: </span>Add another layer</del>
-            <h3>Choose boring<span class="dot">.</span></h3>
-          </div>
-          <p>Rails conventions and a monolith first. New tools and layers have to earn their place.</p>
-        </li>
-        <li>
-          <div class="what">
-            <del class="old"><span class="sr-only">Not: </span>Rewrite it all</del>
-            <h3>Take small steps<span class="dot">.</span></h3>
-          </div>
-          <p>Upgrades and refactors ship in pieces that can be checked and rolled back.</p>
-        </li>
-        <li>
-          <div class="what">
-            <del class="old"><span class="sr-only">Not: </span>Optimize on a hunch</del>
-            <h3>Measure first<span class="dot">.</span></h3>
-          </div>
-          <p>I look for the slow part before fixing it, and check that the fix worked.</p>
-        </li>
-        <li>
-          <div class="what">
-            <del class="old"><span class="sr-only">Not: </span>Be clever</del>
-            <h3>Write to be read<span class="dot">.</span></h3>
-          </div>
-          <p>Clear names, useful tests and reviews that teach, so the team doesn’t depend on me.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="hello">
-      <div class="wrap">
-        <h2>Say hello.</h2>
-        <a class="mail" href="mailto:hello@thesubroot.com">hello@thesubroot.com</a>
+<section class="wrap" aria-labelledby="how">
+  <h2 class="label" id="how"># how I work</h2>
+  <ul>
+    <li>
+      <div class="what">
+        <del class="old"><span class="sr-only">Not: </span>Reach for a new tool</del>
+        <h3>Understand the problem<span class="dot">.</span></h3>
       </div>
-    </section>
-  </main>
+      <p>I start by asking what has to change for the user. Sometimes the right answer is no new code.</p>
+    </li>
+    <li>
+      <div class="what">
+        <del class="old"><span class="sr-only">Not: </span>Add another layer</del>
+        <h3>Choose boring<span class="dot">.</span></h3>
+      </div>
+      <p>Rails conventions and a monolith first. New tools and layers have to earn their place.</p>
+    </li>
+    <li>
+      <div class="what">
+        <del class="old"><span class="sr-only">Not: </span>Rewrite it all</del>
+        <h3>Take small steps<span class="dot">.</span></h3>
+      </div>
+      <p>Upgrades and refactors ship in pieces that can be checked and rolled back.</p>
+    </li>
+    <li>
+      <div class="what">
+        <del class="old"><span class="sr-only">Not: </span>Optimize on a hunch</del>
+        <h3>Measure first<span class="dot">.</span></h3>
+      </div>
+      <p>I look for the slow part before fixing it, and check that the fix worked.</p>
+    </li>
+    <li>
+      <div class="what">
+        <del class="old"><span class="sr-only">Not: </span>Be clever</del>
+        <h3>Write to be read<span class="dot">.</span></h3>
+      </div>
+      <p>Clear names, useful tests and reviews that teach, so the team doesn’t depend on me.</p>
+    </li>
+  </ul>
+</section>
 
-  <footer class="wrap">© 2026 Oussama Issaoui</footer>
-
-  <script data-goatcounter="https://thesubroot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body>
-</html>
+{% include hello.html %}

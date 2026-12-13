@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1ea">
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+  <title>{{ page.title }}</title>
+  {%- if page.description %}
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{{ page.og_type | default: 'website' }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.og_description | default: page.description }}">
+  <meta property="og:image" content="{{ '/assets/og-image.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build simple Rails apps. Oussama Issaoui, thesubroot.com.">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <meta name="application-name" content="{{ site.title }}">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fira-code-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  {%- if page.script %}
+  <script src="/assets/script.js" defer></script>
+  {%- endif %}
+  {%- if page.person %}
+  {% include person.html %}
+  {%- endif %}
+</head>
+<body>
+  <header class="wrap">
+    {% if page.url == "/" %}<span>thesubr00t</span>{% else %}<a href="/">thesubr00t</a>{% endif %}
+    <nav><a href="https://github.com/thesubr00t">GitHub</a><a href="https://www.linkedin.com/in/oussama-issaoui">LinkedIn</a></nav>
+  </header>
+
+  <main>
+{{ content }}
+  </main>
+
+  <footer class="wrap">© 2026 Oussama Issaoui</footer>
+
+  <script data-goatcounter="https://thesubroot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

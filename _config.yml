@@ -1,0 +1,11 @@
+title: Oussama Issaoui
+url: https://thesubroot.com
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
