@@ -8,13 +8,13 @@
 - id: understand
   title: Understand the problem
   not: Jump to the code
-  summary: We start by asking what has to change for the user. Sometimes the right answer is no new code.
+  summary: Start by asking what has to change for the user. Sometimes the right answer is no new code.
   practice:
     - Ask the product owner who the feature is for and what they need, before reading the code.
     - Write the problem down in the ticket, or in a short proposal for bigger changes, and agree on it before writing code.
     - Check whether an existing feature, a setting or a simpler change already solves it.
     - Reproduce the bug before trying to fix it.
-  why: "Every line of code is a line someone has to maintain. The cheapest feature is the one we didn’t need to build."
+  why: "Every line of code is a line someone has to maintain. The cheapest feature is the one nobody had to build."
 
 - id: boring
   title: Choose boring
@@ -24,7 +24,7 @@
     - Rails’ built-in tools first (Hotwire, Active Job, Solid Queue) before a new gem or service.
     - Every new gem or service comes with a written reason in the pull request.
     - Remove unused gems and dead code as part of everyday work. Refactoring is continuous, not a separate project.
-  why: "Every new tool is one more thing to learn, upgrade and debug. Rails already solves most of our problems, so the team’s time goes into the product."
+  why: "Every new tool is one more thing to learn, upgrade and debug. Rails already solves most problems, so the team’s time goes into the product."
 
 - id: small-steps
   title: Take small steps
@@ -39,12 +39,12 @@
 - id: measure
   title: Measure first
   not: Optimize on a hunch
-  summary: We find the slow part before fixing it, and check that the fix worked.
+  summary: Find the slow part before fixing it, and check that the fix worked.
   practice:
     - Find the slow part with the APM and EXPLAIN on the queries before changing any code.
     - Fix the biggest slow part first, not everything at once.
     - Check the APM after the deploy to confirm the gain.
-  why: "The slow part is rarely where we expect it. Measuring shows where the time really goes, and proves the fix helped."
+  why: "The slow part is rarely where it seems to be. Measuring shows where the time really goes, and proves the fix helped."
 
 - id: readable
   title: Write to be read
