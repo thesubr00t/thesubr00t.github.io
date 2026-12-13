@@ -8,26 +8,32 @@ The code behind my personal website.
 
 ## Files
 
-- [`index.html`](index.html): the page's content and metadata
+The site is built with [Jekyll](https://jekyllrb.com) 4 and deployed to GitHub Pages by [a GitHub Actions workflow](.github/workflows/pages.yml) on every push to `main`.
+
+- [`index.html`](index.html): the home page's content, with its title and description at the top
 - [`404.html`](404.html): the "page not found" page, which GitHub Pages shows for any missing URL
-- [`assets/`](assets/): everything the page loads
+- [`_layouts/default.html`](_layouts/default.html): what every page shares: the `<head>`, the header, the footer and the analytics script
+- [`_includes/`](_includes/): pieces some pages use: the "Say hello." block and the structured data for search engines
+- [`_config.yml`](_config.yml): the site's settings
+- [`assets/`](assets/): everything the pages load
   - [`style.css`](assets/style.css): all the styles, including the font declarations
   - [`script.js`](assets/script.js): the headline that strikes out words when you tap "simple"
   - [`fonts/`](assets/fonts/): the two self-hosted fonts and their licences
   - [`icons/`](assets/icons/): the favicons
   - `og-image.png`: the link preview image
 
-There is nothing to install or build.
+`sitemap.xml` is generated at build time by the `jekyll-sitemap` plugin.
 
 ## Run locally
 
-The page uses paths that start with `/`, so open it through a local server rather than as a file:
+You need Ruby (the version is in [`.ruby-version`](.ruby-version)). Then:
 
 ```sh
-python3 -m http.server
+bundle install
+bundle exec jekyll serve
 ```
 
-Then visit http://localhost:8000.
+Then visit http://localhost:4000. The site rebuilds when you save a file.
 
 ## Licence
 
