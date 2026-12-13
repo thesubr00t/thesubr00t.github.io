@@ -1,0 +1,102 @@
+// Fonts, colours, page width, links, header and footer
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/assets/fonts/fira-code-latin.woff2") format("woff2");
+}
+
+:root {
+  --paper: #f6f1ea;
+  --ink: #171213;
+  --muted: #5a4f4b;
+  --cut: #766a65;
+  --rule: #d9cfc4;
+  --red: #b5122b;
+  --sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --mono: "Fira Code", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--red);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px);
+}
+
+header {
+  &.wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 24px;
+    font: 14px/1.6 var(--mono);
+  }
+
+  nav {
+    display: flex;
+    gap: 24px;
+  }
+}
+
+footer.wrap {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  font: 13px/1.6 var(--mono);
+  color: var(--muted);
+}
+
+del {
+  color: var(--cut);
+  text-decoration: line-through var(--red);
+}
+
+.dot {
+  color: var(--red);
+}

@@ -1,0 +1,79 @@
+// The top of each page: kicker, headline and lead sentence
+
+$mobile: 600px;
+
+.intro {
+  padding-top: clamp(40px, 5vw, 64px);
+  padding-bottom: 48px;
+}
+
+.kicker {
+  margin: 0 0 28px;
+  font: 14px/1.6 var(--mono);
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(46px, 11.4vw, 140px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+
+  del,
+  .is-cut {
+    text-decoration-thickness: 0.09em;
+  }
+}
+
+.add {
+  color: var(--red);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+// The "simple" button in the home page headline
+#more {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--red);
+  background: none;
+  border: 0;
+  border-bottom: 3px dotted var(--red);
+  padding: 0;
+  cursor: pointer;
+}
+
+h1 .is-cut,
+#more.is-cut {
+  color: var(--cut);
+  text-decoration: line-through var(--red);
+  text-decoration-thickness: 0.09em;
+}
+
+.lead {
+  max-width: 640px;
+  margin: 32px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.since {
+  margin: 6px 0 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+// On small screens, the location goes on its own line under the name
+@media (max-width: $mobile) {
+  .sep {
+    display: none;
+  }
+
+  .loc {
+    display: block;
+  }
+}

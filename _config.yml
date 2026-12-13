@@ -9,3 +9,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+
+sass:
+  sourcemap: never

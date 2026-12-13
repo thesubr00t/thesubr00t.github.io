@@ -15,8 +15,9 @@ The site is built with [Jekyll](https://jekyllrb.com) 4 and deployed to GitHub P
 - [`_layouts/default.html`](_layouts/default.html): what every page shares: the `<head>`, the header, the footer and the analytics script
 - [`_includes/`](_includes/): pieces some pages use: the "Say hello." block and the structured data for search engines
 - [`_config.yml`](_config.yml): the site's settings
+- [`_sass/`](_sass/): the styles, one file per part of the site
 - [`assets/`](assets/): everything the pages load
-  - [`style.css`](assets/style.css): all the styles, including the font declarations
+  - [`css/main.scss`](assets/css/main.scss): the stylesheet, built by Jekyll from the parts in [`_sass/`](_sass/)
   - [`script.js`](assets/script.js): the headline that strikes out words when you tap "simple"
   - [`fonts/`](assets/fonts/): the two self-hosted fonts and their licences
   - [`icons/`](assets/icons/): the favicons
