@@ -42,10 +42,10 @@ h1.stack del {
     @include tools.label;
   }
 
-  // Two columns on wide screens, within the reading width, read down then across
+  // Two columns on wide screens, read down then across. Full width, so the rows
+  // line up with the rule under them and with the rows of the home page list.
   @include tools.from(wide) {
     ol {
-      max-width: tokens.$measure;
       columns: 2;
       column-gap: tokens.$space-group;
     }
