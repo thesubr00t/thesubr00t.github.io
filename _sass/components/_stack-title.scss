@@ -1,0 +1,12 @@
+@use "../tools";
+
+// A headline with the idea it replaces struck out above it, at half size:
+// the how I work page, the writing page and each post
+h1.stack del {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.1em;
+  font-size: 0.5em;
+  @include tools.strike;
+  @include tools.stroke(3);
+}

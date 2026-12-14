@@ -3,15 +3,6 @@
 
 // The how I work page
 
-h1.stack del {
-  display: block;
-  width: fit-content;
-  margin-bottom: 0.1em;
-  font-size: 0.5em;
-  @include tools.strike;
-  @include tools.stroke(3);
-}
-
 // The contents end the intro, and a rule starts the first principle:
 // half a section gap on this side of the rule, like between two principles
 .intro:has(.toc) {
