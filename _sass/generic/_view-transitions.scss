@@ -1,7 +1,7 @@
 // Moving from one page of the site to another animates: the page cross-fades, and
-// the principle being opened moves and grows from the home list into its heading on
-// the how I work page (see _includes/page-transitions.js). Browsers without view
-// transitions load the page as usual; it is off for visitors who prefer less motion.
+// the principle or note being opened moves and grows from its list into its heading
+// (see _includes/page-transitions.js). Browsers without view transitions load the
+// page as usual; it is off for visitors who prefer less motion.
 
 @view-transition {
   navigation: auto;

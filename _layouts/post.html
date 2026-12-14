@@ -5,7 +5,7 @@ layout: default
 <p class="kicker wrap"># writing · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time> · {{ minutes }} min read</p>
 <article>
   <div class="intro wrap">
-    <h1 class="stack">{% if page.not %}<del aria-hidden="true">{{ page.not }}</del> {% endif %}{{ page.title }}<span class="dot">.</span></h1>
+    <h1 class="stack">{% if page.not %}<del aria-hidden="true">{{ page.not }}</del> {% endif %}<span class="title" data-post="{{ page.url }}">{{ page.title }}<span class="dot">.</span></span></h1>
     <p class="lead">{{ page.description }}</p>
   </div>
   <div class="prose wrap">

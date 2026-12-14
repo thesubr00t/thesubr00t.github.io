@@ -10,3 +10,9 @@ h1.stack del {
   @include tools.strike;
   @include tools.stroke(3);
 }
+
+// The title on its own block under the struck line, so a note's title can move into it
+// from the writing page alone, without the struck line
+h1.stack .title {
+  display: block;
+}

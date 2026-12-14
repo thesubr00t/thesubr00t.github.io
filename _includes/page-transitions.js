@@ -1,11 +1,17 @@
-// Opening a principle from the home page, or going back to it: only that principle's
-// title moves between the two pages, and the rest cross-fades. Both pages mark their
-// titles with data-principle; the one in the address (#measure) gets the shared name.
+// Opening a principle from the home page, or a note from the writing page, or going
+// back: only its title moves between the two pages, and the rest cross-fades. Both
+// pages mark the title, a principle with data-principle and its id in the address
+// (#measure), a note with data-post and its path. That title gets the shared name.
 // Inlined in the head, so it is ready before the new page's first frame.
 (() => {
   const title = (url) => {
-    const id = url ? new URL(url).hash.slice(1) : "";
-    return id ? document.querySelector(`[data-principle="${CSS.escape(id)}"]`) : null;
+    if (!url) return null;
+    const { hash, pathname } = new URL(url);
+    const id = hash.slice(1);
+    return (
+      (id && document.querySelector(`[data-principle="${CSS.escape(id)}"]`)) ||
+      document.querySelector(`[data-post="${CSS.escape(pathname)}"]`)
+    );
   };
 
   const share = (el, transition) => {
