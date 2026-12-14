@@ -179,3 +179,89 @@ $pivot: 3% 10%;
     transform: rotate(var(--hang));
   }
 }
+
+// The caret behind a word being typed or deleted (see assets/js/headline.js). It
+// takes no room in the line, so the words after it move only with the letters.
+.caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.72em;
+  margin: 0 -0.09em 0 0.03em;
+  background: var(--red);
+  animation: caret 0.8s steps(1) infinite;
+
+  // Solid while typing, as in an editor; fading once the typing has stopped
+  &.busy {
+    animation: none;
+  }
+
+  &.gone {
+    opacity: 0;
+    animation: none;
+    transition: opacity 0.4s;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+// The opening (see assets/js/headline.js): the page starts on "I build Rails apps.",
+// then each step adds a class to the page. The words are typed by the script.
+.opening {
+  $motion: 0.6s cubic-bezier(0.2, 0, 0, 1);
+
+  // Until it is typed in, cutting-edge takes no room; its ™ comes after the word
+  &:not(.opening-edge) .phrase,
+  &:not(.opening-tm) .tm-room {
+    display: none;
+  }
+
+  // The ™ is written a letter at a time: T, then M
+  .tm path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.01;
+    transition: stroke-dashoffset 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  &.opening-tm .tm path {
+    stroke-dashoffset: 0;
+
+    + path {
+      transition-delay: 0.35s;
+    }
+  }
+
+  // cutting-edge stays dark and unstruck until the pen draws through it
+  .intro h1 .phrase {
+    transition: color $motion;
+
+    &::after {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path $motion;
+    }
+  }
+
+  &:not(.opening-cut) .intro h1 .phrase {
+    color: var(--ink);
+  }
+
+  &.opening-cut .intro h1 .phrase::after {
+    clip-path: inset(0);
+  }
+
+  // simple waits to be typed, and its dotted line waits until it is, then fades in
+  &:not(.opening-type) #simple {
+    display: none;
+  }
+
+  #simple {
+    transition: border-bottom-color 0.4s;
+  }
+
+  &:not(.opening-typed) #simple {
+    border-bottom-color: transparent;
+  }
+}

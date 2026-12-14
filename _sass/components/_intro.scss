@@ -29,7 +29,9 @@
   // The script staggers words crossed out together with --pen-delay, so it reads as
   // one pen moving across.
   [data-cut] {
-    --pen-motion: 0.4s cubic-bezier(0.2, 0, 0, 1) var(--pen-delay, 0s);
+    // A pen stroke takes 0.6s, a little slower than the site's other motion, as a hand
+    // would; the script waits the same (see assets/js/headline.js)
+    --pen-motion: 0.6s cubic-bezier(0.2, 0, 0, 1) var(--pen-delay, 0s);
 
     &::after {
       clip-path: inset(0 100% 0 0);
