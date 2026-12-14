@@ -4,7 +4,8 @@
 // width. There are three strokes, in assets/strokes, so neighbouring words can get
 // different ones: strike draws stroke 1, and stroke(2) or stroke(3) swaps it.
 // The strokes are red (#b5122b, the same as --red) in the SVG files, since an image
-// can't read CSS variables. For words that stay on one line.
+// can't read CSS variables. For words that stay on one line. Every stroke is turned 2°
+// so it rises across the words: level, it hid the bar of the H in "Hot takes".
 
 @mixin strike {
   position: relative;
@@ -18,6 +19,7 @@
     top: calc(50% - var(--pen-rise, 0.15em));
     height: 0.26em;
     background: var(--pen-stroke, url("/assets/strokes/strike-1.svg")) no-repeat 0 0 / 100% 100%;
+    transform: rotate(-2deg);
     pointer-events: none;
   }
 }
