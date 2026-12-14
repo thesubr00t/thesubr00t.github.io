@@ -29,8 +29,26 @@ h2.label {
 
   // The whole row opens the principle on the how I work page, while the link itself
   // is only the title, so a screen reader announces just the title
+  // On hover or focus red blends into the title from left to right, and its red dot
+  // turns dark as the red reaches it. The text is painted by a background 2.5 times its
+  // width: red, a soft blend over the middle fifth, then ink. At rest the ink end shows;
+  // on hover it slides to the red end.
   h3 a {
     text-decoration: none;
+    color: transparent;
+    background: linear-gradient(to right, var(--red) 40%, var(--ink) 60%) 100% 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-position 0.4s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: transparent;
+      background-position: 0 0;
+    }
 
     &::after {
       content: "";
@@ -43,8 +61,22 @@ h2.label {
       outline: none;
 
       &::after {
-        outline: 2px solid currentColor;
+        outline: 2px solid var(--ink);
       }
+    }
+  }
+
+  h3:has(a:hover, a:focus-visible) .dot {
+    color: var(--ink);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-delay: 0.2s;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    h3 .dot {
+      transition: color 0.2s;
     }
   }
 
