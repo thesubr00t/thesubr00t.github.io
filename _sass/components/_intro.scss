@@ -42,4 +42,6 @@
   font-size: tokens.$text-lead;
   font-weight: 700;
   line-height: 1.4;
+  // Even lines, so a short last word never sits alone on its own line
+  text-wrap: balance;
 }
