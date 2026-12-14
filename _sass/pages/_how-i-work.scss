@@ -104,14 +104,28 @@ h1.stack del {
   }
 }
 
+// The colour of the red line below, registered so it can fade
+@property --mark {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
 // The section just jumped to: a red line draws across its top, over the grey one,
-// so the eye sees where it landed. It stays while the section is in the address.
+// so the eye sees where it landed. Once its title has been on screen and scrolled out of
+// view, the page script adds .passed and the line fades back to grey.
 .principle:not(.role):target {
-  background-image: linear-gradient(var(--red), var(--red)), linear-gradient(var(--rule), var(--rule));
+  --mark: var(--red);
+  background-image: linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--rule), var(--rule));
   background-size: 100% 2px, 100% 1px;
+
+  &.passed {
+    --mark: transparent;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     animation: arrive 0.6s cubic-bezier(0.2, 0, 0, 1);
+    transition: --mark 0.6s ease-out;
   }
 }
 

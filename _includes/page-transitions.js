@@ -28,6 +28,34 @@
     share(title(nav.navigationType === "traverse" ? nav.from?.url : location.href), event.viewTransition);
   });
 
+  // The red line on the section jumped to is only there to show where you landed.
+  // Once that section's title has been on screen and then leaves it, the section
+  // gets .passed and the line fades. Jumping to a section again brings it back.
+  if (self.IntersectionObserver) {
+    const seen = new WeakSet();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target: title, isIntersecting } of entries) {
+        const section = title.closest(".principle");
+        if (!section.matches(":target")) continue;
+        if (isIntersecting) seen.add(title);
+        else if (seen.has(title)) section.classList.add("passed");
+      }
+    });
+
+    const reset = () => {
+      for (const section of document.querySelectorAll(".principle.passed")) section.classList.remove("passed");
+      for (const title of document.querySelectorAll(".principle h2")) {
+        seen.delete(title);
+        observer.unobserve(title);
+        observer.observe(title);
+      }
+    };
+
+    addEventListener("DOMContentLoaded", reset);
+    addEventListener("hashchange", reset);
+    self.navigation?.addEventListener("navigatesuccess", reset);
+  }
+
   // Jumping within the page: the contents entry moves and grows into its section's
   // title, as between pages. Going back, the title moves back into its entry. The
   // browser does not animate these on its own, so the jump is caught and made inside
