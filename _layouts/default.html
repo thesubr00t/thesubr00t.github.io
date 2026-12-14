@@ -39,7 +39,7 @@
 </head>
 <body>
   <header class="wrap">
-    {% if page.url == "/" %}<span>thesubr00t</span>{% else %}<a href="/">thesubr00t</a>{% endif %}
+    <a class="logo" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}><span class="slash" aria-hidden="true">/</span>thesubroot<span class="dot">.</span></a>
     <nav>{% if site.posts.size > 0 %}<a href="/writing/"{% if page.url == "/writing/" %} aria-current="page"{% endif %}>Writing</a>{% endif %}<a href="https://github.com/thesubr00t">GitHub</a><a href="https://www.linkedin.com/in/oussama-issaoui">LinkedIn</a></nav>
   </header>
 

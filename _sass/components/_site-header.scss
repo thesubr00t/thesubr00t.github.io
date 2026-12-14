@@ -11,6 +11,24 @@ header {
     font: #{tokens.$text-label}/1.6 var(--mono);
   }
 
+  // The site name is the logo: in the heavy display font of the headings, tight, between
+  // a red slash, the root of a path, and their red full stop. The same on every page,
+  // without an underline, and a link home. On the home page it is marked current for
+  // screen readers, but keeps its colour
+  .logo {
+    font: 800 #{tokens.$text-l}/1 var(--sans);
+    letter-spacing: -0.03em;
+    text-decoration: none;
+
+    &[aria-current="page"] {
+      color: inherit;
+    }
+
+    .slash {
+      color: var(--red);
+    }
+  }
+
   nav {
     display: flex;
     gap: tokens.$space-m;
