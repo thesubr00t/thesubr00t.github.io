@@ -12,7 +12,9 @@ h1.stack del {
 }
 
 // The title on its own block under the struck line, so a note's title can move into it
-// from the writing page alone, without the struck line
+// from the writing page alone, without the struck line. Its lines are balanced, as in
+// the list, so the title breaks at the same words on both pages and only grows
 h1.stack .title {
   display: block;
+  text-wrap: balance;
 }

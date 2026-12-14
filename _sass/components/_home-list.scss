@@ -82,6 +82,8 @@ h2.label {
   }
 
   h3 {
+    // Balanced, so a long note title breaks where its heading on the post does
+    text-wrap: balance;
     margin: tokens.$space-xs 0 0;
     font-size: tokens.$display-row;
     font-weight: 700;
