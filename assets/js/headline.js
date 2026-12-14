@@ -28,7 +28,14 @@ simple.addEventListener("animationend", (event) => {
 
 simple.addEventListener("click", () => {
   step = (step + 1) % sentences.length;
-  words.forEach((word) => word.classList.toggle("is-cut", step >= Number(word.dataset.cut)));
+  // Words crossed out on this tap are struck one after another, in reading order
+  let struck = 0;
+  words.forEach((word) => {
+    const cut = step >= Number(word.dataset.cut);
+    if (cut && !word.classList.contains("is-cut")) word.style.setProperty("--pen-delay", `${0.12 * struck++}s`);
+    if (!cut) word.style.removeProperty("--pen-delay");
+    word.classList.toggle("is-cut", cut);
+  });
   less.hidden = step < 1;
   simplify.hidden = step !== last;
   sentence.textContent = sentences[step];

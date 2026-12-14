@@ -19,12 +19,37 @@
 
   // Crossed-out words get a pen stroke; data-stroke gives neighbouring words a different one
   del,
-  .is-cut {
+  [data-cut] {
     @include tools.strike;
+  }
+
+  // The words the "simple" button crosses out carry their stroke all along, hidden.
+  // Crossing one out draws the stroke from left to right and greys the word with it,
+  // with the same motion as the home list titles; restoring it erases the stroke back.
+  // The script staggers words crossed out together with --pen-delay, so it reads as
+  // one pen moving across.
+  [data-cut] {
+    --pen-motion: 0.4s cubic-bezier(0.2, 0, 0, 1) var(--pen-delay, 0s);
+
+    &::after {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: color var(--pen-motion);
+
+      &::after {
+        transition: clip-path var(--pen-motion);
+      }
+    }
   }
 
   .is-cut {
     color: var(--cut);
+
+    &::after {
+      clip-path: inset(0);
+    }
   }
 
   [data-stroke="2"] {

@@ -54,6 +54,13 @@ $pivot: 3% 10%;
   // Lifting the word straight, on hover or once tapped
   transition: transform 0.25s ease-out;
 
+  // Greying with its pen stroke when crossed out (see components/intro)
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.25s ease-out,
+      color var(--pen-motion);
+  }
+
   @include tools.from(tablet) {
     --hang: 4deg;
   }
