@@ -3,13 +3,13 @@
 // The red "Say hello." block
 
 .hello {
-  margin-top: 40px;
-  padding: 72px 0;
+  margin-top: tokens.$section-gap;
+  padding: tokens.$section-gap 0;
   background: var(--red);
   color: var(--paper);
 
   h2 {
-    margin: 0 0 16px;
+    margin: 0 0 tokens.$space-s;
     font-size: clamp(56px, 11vw, 140px);
     @include tokens.display;
   }

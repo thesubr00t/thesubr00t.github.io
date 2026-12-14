@@ -7,11 +7,11 @@
 $pivot: 3% 10%;
 
 .intro {
-  padding-block: clamp(72px, 10vw, 136px);
+  padding-block: tokens.$space-xl tokens.$section-gap;
 }
 
 .kicker {
-  margin: clamp(40px, 5vw, 64px) auto 0;
+  margin: tokens.$space-group auto 0;
   @include tokens.label;
 }
 
@@ -148,10 +148,15 @@ h1 {
 
 .lead {
   max-width: 720px;
-  margin: 32px 0 0;
+  margin: tokens.$space-l 0 0;
   font-size: clamp(24px, 2.4vw, 30px);
   font-weight: 700;
   line-height: 1.4;
+}
+
+// The way out of the 404 page, under its lead
+.back {
+  margin: tokens.$space-m 0 0;
 }
 
 // The wiggle takes the first 0.6s of each 2s cycle; the rest is a pause

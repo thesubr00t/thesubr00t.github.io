@@ -1,7 +1,42 @@
+@use "sass:math";
+
 // Shared values and type styles. Outputs no CSS of its own.
 
 // Phones and small tablets
 $mobile: 600px;
+
+// Spacing
+//
+// One scale: 4px steps up to 16px, then 24, 32, 48, 64, 96. Each step is at least
+// 1.33 times the one before, so two different gaps never look almost the same.
+// The closer two things are related, the smaller the step between them:
+//
+//   $space-xs   8   a label and the heading or list it names
+//   $space-s   16   a small heading and the block under it
+//   $space-m   24   rows of a list, the page frame, a heading and its summary
+//   $space-l   32   blocks inside one section, the headline and its lead
+//   $space-group   32 → 48   groups: the kicker, the contents, a callout box,
+//                            and each side of a rule between two sections
+//   $space-xl      48 → 64   the kicker and the headline
+//   $section-gap   64 → 96   two sections of a page
+//
+// The fluid steps grow from their phone value at 390px wide to their desktop
+// value at 1280px, in a straight line, and stay on the scale at both ends.
+
+@function fluid($min, $max, $from: 390px, $to: 1280px) {
+  $slope: math.div($max - $min, $to - $from);
+  $base: math.div(math.round(($min - $slope * $from) * 100), 100);
+  $vw: math.div(math.round($slope * 10000), 100) * 1vw;
+  @return clamp(#{$min}, #{$base} + #{$vw}, #{$max});
+}
+
+$space-xs: 8px;
+$space-s: 16px;
+$space-m: 24px;
+$space-l: 32px;
+$space-group: fluid(32px, 48px);
+$space-xl: fluid(48px, 64px);
+$section-gap: fluid(64px, 96px);
 
 // The big, tight headings: the home headline, the principle titles, "Say hello."
 @mixin display {

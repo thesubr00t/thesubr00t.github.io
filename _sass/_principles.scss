@@ -3,7 +3,7 @@
 // The "how I work" list on the home page
 
 h2.label {
-  margin: 0 0 16px;
+  margin: 0 0 tokens.$space-s;
   @include tokens.label(500);
 }
 
@@ -12,8 +12,8 @@ h2.label {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 8px 40px;
-    padding: 22px 0;
+    gap: tokens.$space-xs tokens.$space-group;
+    padding: tokens.$space-m 0;
     border-top: 1px solid var(--rule);
   }
 
@@ -26,7 +26,7 @@ h2.label {
   }
 
   h3 {
-    margin: 6px 0 0;
+    margin: tokens.$space-xs 0 0;
     font-size: clamp(32px, 4.6vw, 54px);
     font-weight: 700;
     line-height: 1.02;
@@ -45,7 +45,7 @@ h2.label {
 
 .more {
   margin: 0;
-  padding-top: 22px;
+  padding-top: tokens.$space-m;
   border-top: 1px solid var(--rule);
   font-size: 19px;
   font-weight: 700;

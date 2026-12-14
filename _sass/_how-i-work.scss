@@ -6,6 +6,9 @@
 // One width for the summary, the callout and the list, so they share a right edge
 $measure: 720px;
 
+// The principle titles on wide screens
+$title-wide: clamp(40px, 5.8vw, 76px);
+
 h1.stack del {
   display: block;
   width: fit-content;
@@ -15,8 +18,14 @@ h1.stack del {
   @include pen.stroke(3);
 }
 
+// The contents end the intro, and a rule starts the first principle:
+// half a section gap on this side of the rule, like between two principles
+.intro:has(.toc) {
+  padding-bottom: tokens.$space-group;
+}
+
 .toc {
-  margin-top: 48px;
+  margin-top: tokens.$space-group;
 
   // A line above each entry, like the rows of the home page list
   li {
@@ -25,7 +34,7 @@ h1.stack del {
 
   a {
     display: flex;
-    gap: 24px;
+    gap: tokens.$space-m;
     align-items: baseline;
     padding: 12px 0;
     font-size: 22px;
@@ -41,25 +50,26 @@ h1.stack del {
 }
 
 .principle {
-  padding-bottom: 56px;
+  // Half a section gap on each side of the rule between two principles
+  padding-bottom: tokens.$space-group;
   // A 1px line along the top of the content, so it lines up with the text
   background: linear-gradient(var(--rule), var(--rule)) content-box top / 100% 1px no-repeat;
 
   .label {
     margin: 0;
-    padding-top: 56px;
+    padding-top: tokens.$space-group;
     @include tokens.label;
   }
 
   h2 {
-    margin: 12px 0 0;
+    margin: tokens.$space-xs 0 0;
     font-size: clamp(40px, 7vw, 88px);
     @include tokens.display;
   }
 
   .lead {
     max-width: $measure;
-    margin-top: 24px;
+    margin-top: tokens.$space-m;
     font-size: 22px;
     text-wrap: pretty;
   }
@@ -67,8 +77,8 @@ h1.stack del {
   // Why it matters, as a callout under the summary
   .why {
     max-width: $measure;
-    margin: 32px 0 0;
-    padding: 4px 0 4px 24px;
+    margin: tokens.$space-l 0 0;
+    padding: 4px 0 4px tokens.$space-m;
     border-left: 3px solid var(--red);
 
     p {
@@ -81,23 +91,23 @@ h1.stack del {
 
   .practice {
     max-width: $measure;
-    margin-top: 40px;
+    margin-top: tokens.$space-l;
   }
 }
 
 // The My role groups, one under another like the practice lists
 .cols {
   display: grid;
-  gap: 32px;
+  gap: tokens.$space-l;
   max-width: $measure;
-  margin-top: 40px;
+  margin-top: tokens.$space-l;
 }
 
 // Bullets instead of the home page's lines
 .practice li,
 .cols li {
   position: relative;
-  padding: 6px 0 6px 22px;
+  padding: 6px 0 6px tokens.$space-m;
   text-wrap: pretty;
 
   // A small red dot, like the one that ends each heading
@@ -119,7 +129,7 @@ h1.stack del {
   .principle {
     display: grid;
     grid-template-columns: 160px minmax(0, 1fr);
-    column-gap: 48px;
+    column-gap: tokens.$space-group;
     align-items: start;
 
     > * {
@@ -129,8 +139,10 @@ h1.stack del {
     .label {
       grid-row: 1;
       grid-column: 1;
-      // Lines the number up with the top of the heading
-      padding-top: 70px;
+      // Lines the top of the number up with the top of the heading's capitals.
+      // From the font metrics: the capitals start 0.17em into the title's line,
+      // and 6.25px into the 14px label's line.
+      padding-top: calc(#{tokens.$space-group} + 0.17 * #{$title-wide} - 6.25px);
 
       .n {
         display: block;
@@ -144,8 +156,8 @@ h1.stack del {
 
     h2 {
       grid-row: 1;
-      margin-top: 56px;
-      font-size: clamp(40px, 5.8vw, 76px);
+      margin-top: tokens.$space-group;
+      font-size: $title-wide;
     }
   }
 }
@@ -154,13 +166,13 @@ h1.stack del {
 .cols h3,
 .practice h3,
 .example h3 {
-  margin: 0 0 8px;
+  margin: 0 0 tokens.$space-xs;
   @include tokens.label(500);
 }
 
 .example {
-  margin-top: 40px;
-  padding: clamp(24px, 4vw, 40px);
+  margin-top: tokens.$space-l;
+  padding: tokens.$space-group;
   background: var(--ink);
   color: var(--paper);
 
@@ -169,13 +181,13 @@ h1.stack del {
   }
 
   p {
-    margin: 0 0 8px;
+    margin: 0 0 tokens.$space-xs;
     max-width: 720px;
     font-size: 19px;
   }
 
   .result {
-    margin: 16px 0 0;
+    margin: tokens.$space-s 0 0;
     font-size: clamp(24px, 3.6vw, 36px);
     font-weight: 800;
     line-height: 1.15;
@@ -189,6 +201,8 @@ h1.stack del {
 
 // "My role" is about me, not a principle: a red line sets it apart
 .role {
+  // The last section: the "Say hello." block brings its own section gap
+  padding-bottom: 0;
   background-image: linear-gradient(var(--red), var(--red));
   background-size: 100% 3px;
 

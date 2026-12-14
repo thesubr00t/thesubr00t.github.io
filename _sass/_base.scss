@@ -84,20 +84,19 @@ header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
-    padding-top: 24px;
+    gap: tokens.$space-xs tokens.$space-m;
+    padding-top: tokens.$space-m;
     font: 14px/1.6 var(--mono);
   }
 
   nav {
     display: flex;
-    gap: 24px;
+    gap: tokens.$space-m;
   }
 }
 
 footer.wrap {
-  padding-top: 20px;
-  padding-bottom: 20px;
+  padding-block: tokens.$space-m;
   font: 13px/1.6 var(--mono);
   color: var(--muted);
 }
