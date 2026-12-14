@@ -1,18 +1,17 @@
 @use "tokens";
 @use "pen";
 
-// The top of each page: kicker, headline and lead sentence
+// The top of each page: the kicker under the header, then the headline and lead sentence
 
 // Where the "simple" button hangs from: its top-left corner
 $pivot: 3% 10%;
 
 .intro {
-  padding-top: clamp(40px, 5vw, 64px);
-  padding-bottom: 48px;
+  padding-block: clamp(72px, 10vw, 136px);
 }
 
 .kicker {
-  margin: 0 0 28px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
   @include tokens.label;
 }
 
@@ -148,9 +147,9 @@ h1 {
 }
 
 .lead {
-  max-width: 640px;
+  max-width: 720px;
   margin: 32px 0 0;
-  font-size: 24px;
+  font-size: clamp(24px, 2.4vw, 30px);
   font-weight: 700;
   line-height: 1.4;
 }
