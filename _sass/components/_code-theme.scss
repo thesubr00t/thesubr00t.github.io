@@ -96,3 +96,9 @@
 .highlight .ss {
   color: #8ec07c;
 }
+
+// Added to the generated theme, which leaves variables uncoloured: a shell variable,
+// such as BUNDLE_GEMFILE, in Gruvbox’s aqua, the colour of its symbols
+.highlight .nv {
+  color: #8ec07c;
+}
