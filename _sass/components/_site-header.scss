@@ -14,5 +14,11 @@ header {
   nav {
     display: flex;
     gap: tokens.$space-m;
+
+    // The page you are on is in red, without an underline, so it reads as "here"
+    [aria-current="page"] {
+      color: var(--red);
+      text-decoration: none;
+    }
   }
 }
