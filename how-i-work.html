@@ -13,9 +13,9 @@ permalink: /how-i-work/
   <nav class="toc" aria-label="Contents">
     <ol>
       {%- for p in site.data.principles %}
-      <li><a href="#{{ p.id }}"><span class="n">0{{ forloop.index }}</span>{{ p.title }}</a></li>
+      <li><a href="#{{ p.id }}"><span class="n">0{{ forloop.index }}</span><span class="t">{{ p.title }}</span></a></li>
       {%- endfor %}
-      <li><a href="#role"><span class="n">06</span>My role</a></li>
+      <li><a href="#role"><span class="n">06</span><span class="t">My role</span></a></li>
     </ol>
   </nav>
 </section>

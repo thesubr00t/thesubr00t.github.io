@@ -59,6 +59,8 @@ h1.stack del {
 .principle {
   // Half a section gap on each side of the rule between two principles
   padding-bottom: tokens.$space-group;
+  // A jump to a section leaves a little room above its line
+  scroll-margin-top: tokens.$space-m;
   // A 1px line along the top of the content, so it lines up with the text
   background: linear-gradient(var(--rule), var(--rule)) content-box top / 100% 1px no-repeat;
 
@@ -99,6 +101,23 @@ h1.stack del {
   .practice {
     max-width: tokens.$measure;
     margin-top: tokens.$space-l;
+  }
+}
+
+// The section just jumped to: a red line draws across its top, over the grey one,
+// so the eye sees where it landed. It stays while the section is in the address.
+.principle:not(.role):target {
+  background-image: linear-gradient(var(--red), var(--red)), linear-gradient(var(--rule), var(--rule));
+  background-size: 100% 2px, 100% 1px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: arrive 0.6s cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes arrive {
+  from {
+    background-size: 0 2px, 100% 1px;
   }
 }
 

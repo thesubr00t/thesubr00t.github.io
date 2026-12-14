@@ -27,4 +27,39 @@
     if (!nav) return;
     share(title(nav.navigationType === "traverse" ? nav.from?.url : location.href), event.viewTransition);
   });
+
+  // Jumping within the page: the contents entry moves and grows into its section's
+  // title, as between pages. Going back, the title moves back into its entry. The
+  // browser does not animate these on its own, so the jump is caught and made inside
+  // a transition. Without the Navigation API or view transitions it is a plain jump.
+  if (!self.navigation || !document.startViewTransition) return;
+
+  const heading = (id) => (id ? document.getElementById(`${id}-title`) : null);
+  const entry = (id) => (id ? document.querySelector(`.toc a[href="#${CSS.escape(id)}"] .t`) : null);
+
+  navigation.addEventListener("navigate", (event) => {
+    if (!event.hashChange || !event.canIntercept) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const from = location.hash.slice(1);
+    const to = new URL(event.destination.url).hash.slice(1);
+    // To a section: from its entry, or from the section being left. To the top: back into the entry.
+    const [before, after] = heading(to)
+      ? [heading(from) && event.navigationType === "traverse" ? heading(from) : entry(to), heading(to)]
+      : [heading(from), entry(from)];
+    if (!before || !after) return;
+
+    event.intercept({
+      scroll: "manual",
+      async handler() {
+        before.style.viewTransitionName = "principle";
+        const transition = document.startViewTransition(() => {
+          before.style.viewTransitionName = "";
+          after.style.viewTransitionName = "principle";
+          event.scroll();
+        });
+        await transition.finished.finally(() => (after.style.viewTransitionName = ""));
+      },
+    });
+  });
 })();
