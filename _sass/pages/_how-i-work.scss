@@ -135,7 +135,7 @@ h1.stack del {
   }
 }
 
-// The My role groups, one under another like the practice lists
+// The lead’s role groups, one under another like the practice lists
 .cols {
   display: grid;
   gap: tokens.$space-l;
@@ -239,7 +239,7 @@ h1.stack del {
   }
 }
 
-// "My role" is about me, not a principle: a red line sets it apart
+// "The lead’s role" is not a principle: a red line sets it apart
 .role {
   // The last section: the "Say hello." block brings its own section gap
   padding-bottom: 0;
