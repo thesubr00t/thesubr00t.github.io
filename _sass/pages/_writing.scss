@@ -113,6 +113,15 @@ article .intro {
     }
   }
 
+  // A side note, such as an example or an alternative: smaller, quieter, set off by a rule,
+  // so it reads apart from the steps. Marked {: .aside} in the post
+  .aside {
+    padding-left: tokens.$space-m;
+    border-left: 2px solid var(--rule);
+    font-size: tokens.$text-body;
+    color: var(--muted);
+  }
+
   // A part still to be written: shows in the preview, never meant to ship
   .todo {
     display: block;
