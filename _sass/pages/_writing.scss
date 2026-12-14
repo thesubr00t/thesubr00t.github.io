@@ -1,0 +1,87 @@
+@use "../settings" as tokens;
+@use "../tools";
+
+// The writing list and the posts
+
+// The date and reading time above each title in the list
+.posts .meta {
+  margin: 0;
+  font: #{tokens.$text-old}/1.5 var(--mono);
+  color: var(--muted);
+}
+
+// A post's title is a sentence, so it gets the principle title size, not the headline's,
+// and the text starts closer under the lead
+article .intro {
+  padding-bottom: tokens.$space-group;
+
+  h1 {
+    font-size: tokens.$display-title-wide;
+  }
+}
+
+// A post's text: the reading width, with headings, lists and code from the site's parts
+.prose {
+  > * {
+    max-width: tokens.$measure;
+  }
+
+  p,
+  li {
+    font-size: tokens.$text-m;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  p {
+    margin: 0 0 tokens.$space-m;
+  }
+
+  h2 {
+    margin: tokens.$space-group 0 tokens.$space-s;
+    font-size: tokens.$text-lead;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  // Bullets as on the how I work page: a small red dot
+  ul {
+    margin: 0 0 tokens.$space-m;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding: 6px 0 6px tokens.$space-m;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(6px + 0.8em - 3px);
+      left: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+  }
+
+  // A part still to be written: shows in the preview, never meant to ship
+  .todo {
+    display: block;
+    padding: tokens.$space-s;
+    outline: 2px dashed var(--red);
+    background: none;
+    color: var(--red);
+  }
+
+  // Back to the habit the post works through
+  .from {
+    margin-top: tokens.$space-group;
+    padding-top: tokens.$space-m;
+    border-top: 1px solid var(--rule);
+    font-weight: 700;
+  }
+}

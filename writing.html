@@ -1,0 +1,27 @@
+---
+layout: default
+title: Writing · Oussama Issaoui
+description: Notes on building Rails apps that stay simple, worked through step by step.
+permalink: /writing/
+---
+<p class="kicker wrap"># writing</p>
+<section class="intro wrap">
+  <h1 class="stack"><del aria-hidden="true">Hot takes</del> Field notes<span class="dot">.</span></h1>
+  <p class="lead">The habits from how I work, worked through step by step.</p>
+</section>
+
+<section class="wrap" aria-labelledby="posts">
+  <h2 class="label" id="posts"># all notes</h2>
+  <ul class="posts">
+    {%- for post in site.posts %}
+    {%- assign minutes = post.content | number_of_words | divided_by: 200 | plus: 1 %}
+    <li>
+      <p class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time> · {{ minutes }} min read</p>
+      <h3><a href="{{ post.url }}">{{ post.title }}</a><span class="dot">.</span></h3>
+      <p>{{ post.description }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+{% include hello.html %}

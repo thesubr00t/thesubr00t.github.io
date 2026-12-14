@@ -1,14 +1,15 @@
 @use "../settings" as tokens;
 @use "../tools";
 
-// The "how I work" list on the home page
+// The "how I work" list on the home page, and the list of notes on the writing page
 
 h2.label {
   margin: 0 0 tokens.$space-s;
   @include tools.label(500);
 }
 
-.principles {
+.principles,
+.posts {
   // Each row reads top to bottom at every width: the old practice, the title, then
   // why, kept to the reading measure
   > li {

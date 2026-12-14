@@ -10,5 +10,13 @@ exclude:
   - Gemfile.lock
   - vendor
 
+defaults:
+  - scope:
+      type: posts
+    values:
+      layout: post
+      og_type: article
+      permalink: /writing/:title/
+
 sass:
   sourcemap: never

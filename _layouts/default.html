@@ -40,7 +40,7 @@
 <body>
   <header class="wrap">
     {% if page.url == "/" %}<span>thesubr00t</span>{% else %}<a href="/">thesubr00t</a>{% endif %}
-    <nav><a href="https://github.com/thesubr00t">GitHub</a><a href="https://www.linkedin.com/in/oussama-issaoui">LinkedIn</a></nav>
+    <nav>{% if site.posts.size > 0 %}<a href="/writing/">Writing</a>{% endif %}<a href="https://github.com/thesubr00t">GitHub</a><a href="https://www.linkedin.com/in/oussama-issaoui">LinkedIn</a></nav>
   </header>
 
   <main>
