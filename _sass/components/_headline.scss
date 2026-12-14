@@ -264,4 +264,10 @@ $pivot: 3% 10%;
   &:not(.opening-typed) #simple {
     border-bottom-color: transparent;
   }
+
+  // The lead explains "simple", so it isn't there until the word is typed; then the
+  // script opens its line (see assets/js/headline.js)
+  &:not(.opening-typed) .lead {
+    display: none;
+  }
 }

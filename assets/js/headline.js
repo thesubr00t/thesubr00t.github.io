@@ -9,6 +9,7 @@ const root = document.documentElement;
 const simple = document.getElementById("simple");
 const words = document.querySelectorAll("h1 [data-cut]");
 const edge = document.querySelector("h1 .phrase");
+const lead = document.querySelector(".intro .lead");
 const less = document.getElementById("less");
 const lessWord = less.querySelector("[data-cut]").firstChild;
 const simplify = document.getElementById("simplify");
@@ -134,8 +135,20 @@ async function open() {
   simple.firstChild.data = "";
   root.classList.add("opening-type");
   await type(simple.firstChild, simpleText);
-  root.classList.add("opening-typed"); // the dotted line fades in
-  await wait(400);
+  // The dotted line fades in, and the lead's line opens below the headline, pushing
+  // the page down as it fades in
+  root.classList.add("opening-typed");
+  if (lead.animate) {
+    const { marginTop } = getComputedStyle(lead);
+    lead.animate(
+      [
+        { height: 0, marginTop: 0, opacity: 0, overflow: "hidden" },
+        { height: `${lead.offsetHeight}px`, marginTop, opacity: 1, overflow: "hidden" },
+      ],
+      { duration: pen.time, easing: "cubic-bezier(0.2, 0, 0, 1)" },
+    );
+  }
+  await wait(pen.time);
   root.classList.remove(
     "opening",
     "opening-running",
