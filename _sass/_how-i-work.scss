@@ -47,6 +47,19 @@ h1.stack del {
     width: 2ch;
     @include tokens.label;
   }
+
+  // Two columns on wide screens, within the reading width, read down then across
+  @media (min-width: 960px) {
+    ol {
+      max-width: $measure;
+      columns: 2;
+      column-gap: tokens.$space-group;
+    }
+
+    li {
+      break-inside: avoid;
+    }
+  }
 }
 
 .principle {
