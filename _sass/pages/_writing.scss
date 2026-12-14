@@ -68,6 +68,46 @@ article .intro {
     }
   }
 
+  // Code as typed: no ligatures, so ~> and >= and -- show as the characters to type
+  code {
+    font: 0.85em/1 var(--mono);
+    font-variant-ligatures: none;
+  }
+
+  // Code in a sentence sits on a light tint of ink, so it stands apart from the words,
+  // and stays on one line: a name like rails-upgrade never splits at its hyphen
+  :not(pre) > code {
+    padding: 0.15em 0.35em;
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    white-space: nowrap;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  // Except a path too long for a phone screen, marked {: .path} in the post: it may break anywhere
+  code.path {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  // Code blocks: the dark box of the how I work examples
+  div.highlighter-rouge {
+    margin: 0 0 tokens.$space-m;
+  }
+
+  pre {
+    margin: 0;
+    padding: tokens.$space-m;
+    overflow-x: auto;
+    background: var(--ink);
+    color: var(--paper);
+
+    code {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+  }
+
   // A part still to be written: shows in the preview, never meant to ship
   .todo {
     display: block;
