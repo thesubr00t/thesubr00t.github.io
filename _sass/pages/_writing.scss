@@ -68,6 +68,11 @@ article .intro {
     }
   }
 
+  // Links keep the colour of the text, with a red underline that is easier to spot in a long text
+  a {
+    text-decoration-color: var(--red);
+  }
+
   // Code as typed: no ligatures, so ~> and >= and -- show as the characters to type
   code {
     font: 0.85em/1 var(--mono);
