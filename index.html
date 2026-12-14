@@ -20,10 +20,8 @@ person: true
   <ul class="principles">
     {%- for p in site.data.principles %}
     <li>
-      <div class="what">
-        <del class="old"><span class="sr-only">Not: </span>{{ p.not }}</del>
-        <h3 data-principle="{{ p.id }}"><a href="/how-i-work/#{{ p.id }}">{{ p.title }}</a><span class="dot">.</span></h3>
-      </div>
+      <del class="old"><span class="sr-only">Not: </span>{{ p.not }}</del>
+      <h3 data-principle="{{ p.id }}"><a href="/how-i-work/#{{ p.id }}">{{ p.title }}</a><span class="dot">.</span></h3>
       <p>{{ p.summary }}</p>
     </li>
     {%- endfor %}

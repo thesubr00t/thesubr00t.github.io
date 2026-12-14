@@ -9,19 +9,19 @@ h2.label {
 }
 
 .principles {
+  // Each row reads top to bottom at every width: the old practice, the title, then
+  // why, kept to the reading measure
   > li {
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: tokens.$space-xs tokens.$space-group;
     padding: tokens.$space-m 0;
     border-top: 1px solid var(--rule);
   }
 
   p {
-    flex: 1 1 360px;
-    margin: 0 0 4px;
+    max-width: tokens.$measure;
+    margin: tokens.$space-xs 0 4px;
+    // No single word left alone on the last line
+    text-wrap: pretty;
     font-size: tokens.$text-m;
     line-height: 1.5;
     color: var(--muted);
@@ -55,11 +55,6 @@ h2.label {
     line-height: 1.02;
     letter-spacing: -0.03em;
   }
-}
-
-.what {
-  flex: 1 1 520px;
-  min-width: 0;
 }
 
 .old {
