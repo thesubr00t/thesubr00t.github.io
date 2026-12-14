@@ -10,10 +10,10 @@
   not: Jump to the code
   summary: Start by asking what has to change for the user. Sometimes the right answer is no new code.
   practice:
-    - Before I open the code, I find out who the feature is for and what they need, from the person asking, and from the users when I can.
-    - I write the problem down in the ticket, or in a short proposal for bigger changes, and we agree on it before anyone writes code.
-    - I check whether an existing feature, a setting or a smaller change already solves it.
-    - I reproduce a bug before I try to fix it.
+    - "Before opening the code, find out who the feature is for and what they need: ask the person requesting it, and the users when you can."
+    - Write the problem down in the ticket, or in a short proposal for bigger changes, and agree on it before anyone writes code.
+    - Check whether an existing feature, a setting or a smaller change already solves it.
+    - Reproduce a bug before trying to fix it.
   why: "Every line of code is a line someone has to maintain. The cheapest feature is the one nobody had to build."
 
 - id: boring
@@ -21,9 +21,9 @@
   not: Add another layer
   summary: Rails conventions and a monolith first. New tools and layers have to earn their place.
   practice:
-    - I reach for what Rails already ships (Hotwire, Active Job, Solid Queue) before adding a gem or a service.
-    - When I do add one, the pull request says why.
-    - I remove dead code and unused gems as part of everyday work, not in a cleanup project someday.
+    - Reach for what Rails already ships (Hotwire, Active Job, Solid Queue) before adding a gem or a service.
+    - When you do add one, say why in the pull request.
+    - Remove dead code and unused gems as part of everyday work, not in a cleanup project someday.
   why: "Every new tool is one more thing to learn, upgrade and debug. Rails already solves most problems, so the team’s time goes into the product."
 
 - id: small-steps
@@ -31,9 +31,9 @@
   not: Rewrite it all
   summary: Upgrades and refactors ship in pieces that can be checked and rolled back.
   practice:
-    - I split big changes into small pull requests, each one easy to review in one sitting.
-    - I ship new code behind feature flags, so it can be turned on, or back off, without a deploy.
-    - I release at least once a day, so each step is in production before the next one builds on it.
+    - Split big changes into small pull requests, each one easy to review in one sitting.
+    - Ship new code behind feature flags, so it can be turned on, or back off, without a deploy.
+    - Release at least once a day, so each step is in production before the next one builds on it.
   why: "Big releases fail in big ways. Small ones fail in small ways, and the team keeps shipping while the change happens."
 
 - id: measure
@@ -41,9 +41,9 @@
   not: Optimize on a hunch
   summary: Find where the time really goes before changing any code.
   practice:
-    - I start with the numbers, from performance monitoring (APM) for slow pages and jobs, and from EXPLAIN for slow queries.
-    - I fix the biggest cost first, one change at a time, so I know what each one did.
-    - After the deploy, I compare before and after to confirm the gain.
+    - "Start with the numbers: performance monitoring (APM) for slow pages and jobs, EXPLAIN for slow queries."
+    - Fix the biggest cost first, one change at a time, so you know what each one did.
+    - After the deploy, compare before and after to confirm the gain.
   why: "The slow part is rarely where it seems to be. Without numbers, a fix is a guess, and so is the claim that it worked."
 
 - id: readable
@@ -51,7 +51,7 @@
   not: Be clever
   summary: Code anyone on the team can change, without asking the person who wrote it.
   practice:
-    - I name things the Rails way, and when a name is unclear in review, I suggest a better one.
-    - I write RSpec request and system tests for what users see, and unit tests for the logic underneath.
-    - In reviews, I explain why, not only what.
+    - Name things the Rails way, and when a name is unclear in review, suggest a better one.
+    - Write RSpec request and system tests for what users see, and unit tests for the logic underneath.
+    - In reviews, explain why, not only what.
   why: "Clever code saves its writer a minute and costs every reader after them an hour."
