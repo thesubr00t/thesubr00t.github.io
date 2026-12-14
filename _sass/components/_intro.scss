@@ -71,4 +71,9 @@
   line-height: 1.4;
   // Even lines, so a short last word never sits alone on its own line
   text-wrap: balance;
+
+  // A lead of several sentences breaks between them first, so each one reads whole
+  > span {
+    display: inline-block;
+  }
 }
