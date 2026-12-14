@@ -22,7 +22,7 @@ person: true
     <li>
       <div class="what">
         <del class="old"><span class="sr-only">Not: </span>{{ p.not }}</del>
-        <h3>{{ p.title }}<span class="dot">.</span></h3>
+        <h3 data-principle="{{ p.id }}"><a href="/how-i-work/#{{ p.id }}">{{ p.title }}</a><span class="dot">.</span></h3>
       </div>
       <p>{{ p.summary }}</p>
     </li>

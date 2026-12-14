@@ -22,7 +22,7 @@ permalink: /how-i-work/
 {% for p in site.data.principles %}
 <section class="principle wrap" id="{{ p.id }}" aria-labelledby="{{ p.id }}-title">
   <p class="label"><span class="n">0{{ forloop.index }}</span><span class="sep" aria-hidden="true"> — </span><del><span class="sr-only">Not: </span>{{ p.not }}</del></p>
-  <h2 id="{{ p.id }}-title">{{ p.title }}<span class="dot">.</span></h2>
+  <h2 id="{{ p.id }}-title" data-principle="{{ p.id }}">{{ p.title }}<span class="dot">.</span></h2>
   <p class="lead">{{ p.summary }}</p>
   <blockquote class="why">
     <p>{{ p.why }}</p>
