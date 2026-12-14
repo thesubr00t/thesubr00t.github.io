@@ -1,10 +1,11 @@
-@use "tokens";
+@use "../settings" as tokens;
+@use "../tools";
 
 // The "how I work" list on the home page
 
 h2.label {
   margin: 0 0 tokens.$space-s;
-  @include tokens.label(500);
+  @include tools.label(500);
 }
 
 .principles {
@@ -20,14 +21,14 @@ h2.label {
   p {
     flex: 1 1 360px;
     margin: 0 0 4px;
-    font-size: 19px;
+    font-size: tokens.$text-m;
     line-height: 1.5;
     color: var(--muted);
   }
 
   h3 {
     margin: tokens.$space-xs 0 0;
-    font-size: clamp(32px, 4.6vw, 54px);
+    font-size: tokens.$display-row;
     font-weight: 700;
     line-height: 1.02;
     letter-spacing: -0.03em;
@@ -40,13 +41,13 @@ h2.label {
 }
 
 .old {
-  font: 15px/1.5 var(--mono);
+  font: #{tokens.$text-old}/1.5 var(--mono);
 }
 
 .more {
   margin: 0;
   padding-top: tokens.$space-m;
   border-top: 1px solid var(--rule);
-  font-size: 19px;
+  font-size: tokens.$text-m;
   font-weight: 700;
 }

@@ -1,8 +1,34 @@
 ---
 ---
 
-@use "base";
-@use "intro";
-@use "principles";
-@use "hello";
-@use "how-i-work";
+@use "sass:meta";
+
+// The styles go from the broadest to the most specific (ITCSS). Each folder is a
+// cascade layer, so a later layer wins over an earlier one whatever the selectors.
+// settings and tools output no CSS: the other folders use them.
+
+@layer generic, elements, objects, components, pages, utilities;
+
+@layer generic {
+  @include meta.load-css("generic");
+}
+
+@layer elements {
+  @include meta.load-css("elements");
+}
+
+@layer objects {
+  @include meta.load-css("objects");
+}
+
+@layer components {
+  @include meta.load-css("components");
+}
+
+@layer pages {
+  @include meta.load-css("pages");
+}
+
+@layer utilities {
+  @include meta.load-css("utilities");
+}

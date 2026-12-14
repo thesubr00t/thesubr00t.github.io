@@ -1,0 +1,17 @@
+// Font sizes, named for where they are used
+// Text
+$text-footer: 13px;
+$text-label: 14px;
+$text-old: 15px;
+$text-body: 17px;
+$text-m: 19px;
+$text-l: 22px;
+$text-lead: clamp(24px, 2.4vw, 30px);
+$text-result: clamp(24px, 3.6vw, 36px);
+$text-mail: clamp(22px, 4.4vw, 52px);
+// Display headings
+$display-row: clamp(32px, 4.6vw, 54px);
+$display-title: clamp(40px, 7vw, 88px);
+$display-title-wide: clamp(40px, 5.8vw, 76px);
+$display-headline: clamp(46px, 11.4vw, 140px);
+$display-hello: clamp(56px, 11vw, 140px);

@@ -1,0 +1,45 @@
+@use "../settings" as tokens;
+@use "../tools";
+
+// The top of each page: the kicker under the header, then the headline and lead sentence
+
+.intro {
+  padding-block: tokens.$space-xl tokens.$section-gap;
+}
+
+.kicker {
+  margin: tokens.$space-group auto 0;
+  @include tools.label;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: tokens.$display-headline;
+  @include tools.display;
+
+  // Crossed-out words get a pen stroke; data-stroke gives neighbouring words a different one
+  del,
+  .is-cut {
+    @include tools.strike;
+  }
+
+  .is-cut {
+    color: var(--cut);
+  }
+
+  [data-stroke="2"] {
+    @include tools.stroke(2);
+  }
+
+  [data-stroke="3"] {
+    @include tools.stroke(3);
+  }
+}
+
+.lead {
+  max-width: tokens.$measure;
+  margin: tokens.$space-l 0 0;
+  font-size: tokens.$text-lead;
+  font-weight: 700;
+  line-height: 1.4;
+}

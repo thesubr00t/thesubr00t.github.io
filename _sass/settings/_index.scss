@@ -1,0 +1,8 @@
+// Settings: the design tokens. Outputs no CSS.
+// Used everywhere as: @use "settings" as tokens;
+
+@forward "colors";
+@forward "widths";
+@forward "spacing";
+@forward "type";
+@forward "breakpoints";

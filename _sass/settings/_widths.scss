@@ -1,0 +1,6 @@
+// Widths
+// The page, side margins included, and its side margins
+$page-max: 1152px;
+$page-gutter: clamp(20px, 5vw, 48px);
+// The reading width: summaries, callouts and lists share this right edge
+$measure: 720px;

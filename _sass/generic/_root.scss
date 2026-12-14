@@ -1,0 +1,14 @@
+@use "sass:meta";
+@use "../settings" as tokens;
+
+// The colour and font tokens, as CSS custom properties: var(--red), var(--mono)
+:root {
+  @each $name, $value in tokens.$colors {
+    --#{$name}: #{$value};
+  }
+
+  // inspect keeps the quotes around the font names
+  @each $name, $value in tokens.$fonts {
+    --#{$name}: #{meta.inspect($value)};
+  }
+}

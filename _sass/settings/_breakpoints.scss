@@ -1,0 +1,11 @@
+// Screen widths where the layout changes. Styles are written for phones first,
+// and tools.from() adds to them on wider screens.
+
+$breakpoints: (
+  // Most phones: the smallest ones end just below this
+  narrow: 360px,
+  // Large phones held sideways, small tablets
+  tablet: 600px,
+  // Room for a left margin column next to the reading width
+  wide: 960px,
+);

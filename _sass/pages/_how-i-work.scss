@@ -1,21 +1,15 @@
-@use "tokens";
-@use "pen";
+@use "../settings" as tokens;
+@use "../tools";
 
 // The how I work page
-
-// One width for the summary, the callout and the list, so they share a right edge
-$measure: 720px;
-
-// The principle titles on wide screens
-$title-wide: clamp(40px, 5.8vw, 76px);
 
 h1.stack del {
   display: block;
   width: fit-content;
   margin-bottom: 0.1em;
   font-size: 0.5em;
-  @include pen.strike;
-  @include pen.stroke(3);
+  @include tools.strike;
+  @include tools.stroke(3);
 }
 
 // The contents end the intro, and a rule starts the first principle:
@@ -37,7 +31,7 @@ h1.stack del {
     gap: tokens.$space-m;
     align-items: baseline;
     padding: 12px 0;
-    font-size: 22px;
+    font-size: tokens.$text-l;
     font-weight: 700;
     letter-spacing: -0.02em;
     text-decoration: none;
@@ -45,13 +39,13 @@ h1.stack del {
 
   .n {
     width: 2ch;
-    @include tokens.label;
+    @include tools.label;
   }
 
   // Two columns on wide screens, within the reading width, read down then across
-  @media (min-width: 960px) {
+  @include tools.from(wide) {
     ol {
-      max-width: $measure;
+      max-width: tokens.$measure;
       columns: 2;
       column-gap: tokens.$space-group;
     }
@@ -71,39 +65,39 @@ h1.stack del {
   .label {
     margin: 0;
     padding-top: tokens.$space-group;
-    @include tokens.label;
+    @include tools.label;
   }
 
   h2 {
     margin: tokens.$space-xs 0 0;
-    font-size: clamp(40px, 7vw, 88px);
-    @include tokens.display;
+    font-size: tokens.$display-title;
+    @include tools.display;
   }
 
   .lead {
-    max-width: $measure;
+    max-width: tokens.$measure;
     margin-top: tokens.$space-m;
-    font-size: 22px;
+    font-size: tokens.$text-l;
     text-wrap: pretty;
   }
 
   // Why it matters, as a callout under the summary
   .why {
-    max-width: $measure;
+    max-width: tokens.$measure;
     margin: tokens.$space-l 0 0;
     padding: 4px 0 4px tokens.$space-m;
     border-left: 3px solid var(--red);
 
     p {
       margin: 0;
-      font-size: 19px;
+      font-size: tokens.$text-m;
       line-height: 1.5;
       text-wrap: pretty;
     }
   }
 
   .practice {
-    max-width: $measure;
+    max-width: tokens.$measure;
     margin-top: tokens.$space-l;
   }
 }
@@ -112,7 +106,7 @@ h1.stack del {
 .cols {
   display: grid;
   gap: tokens.$space-l;
-  max-width: $measure;
+  max-width: tokens.$measure;
   margin-top: tokens.$space-l;
 }
 
@@ -138,7 +132,7 @@ h1.stack del {
 
 // On wide screens the number and the struck-out habit move into a left
 // margin, so the page uses its width while the text keeps its line length
-@media (min-width: 960px) {
+@include tools.from(wide) {
   .principle {
     display: grid;
     grid-template-columns: 160px minmax(0, 1fr);
@@ -155,7 +149,7 @@ h1.stack del {
       // Lines the top of the number up with the top of the heading's capitals.
       // From the font metrics: the capitals start 0.17em into the title's line,
       // and 6.25px into the 14px label's line.
-      padding-top: calc(#{tokens.$space-group} + 0.17 * #{$title-wide} - 6.25px);
+      padding-top: calc(#{tokens.$space-group} + 0.17 * #{tokens.$display-title-wide} - 6.25px);
 
       .n {
         display: block;
@@ -170,7 +164,7 @@ h1.stack del {
     h2 {
       grid-row: 1;
       margin-top: tokens.$space-group;
-      font-size: $title-wide;
+      font-size: tokens.$display-title-wide;
     }
   }
 }
@@ -180,7 +174,7 @@ h1.stack del {
 .practice h3,
 .example h3 {
   margin: 0 0 tokens.$space-xs;
-  @include tokens.label(500);
+  @include tools.label(500);
 }
 
 .example {
@@ -190,25 +184,25 @@ h1.stack del {
   color: var(--paper);
 
   h3 {
-    color: #b9aca6;
+    color: var(--muted-on-ink);
   }
 
   p {
     margin: 0 0 tokens.$space-xs;
-    max-width: 720px;
-    font-size: 19px;
+    max-width: tokens.$measure;
+    font-size: tokens.$text-m;
   }
 
   .result {
     margin: tokens.$space-s 0 0;
-    font-size: clamp(24px, 3.6vw, 36px);
+    font-size: tokens.$text-result;
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.03em;
   }
 
   .dot {
-    color: #ff5a6e;
+    color: var(--red-on-ink);
   }
 }
 

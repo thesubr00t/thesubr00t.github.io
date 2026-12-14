@@ -1,0 +1,18 @@
+@use "../settings" as tokens;
+
+// The site name and the links at the top of every page
+header {
+  &.wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: tokens.$space-xs tokens.$space-m;
+    padding-top: tokens.$space-m;
+    font: #{tokens.$text-label}/1.6 var(--mono);
+  }
+
+  nav {
+    display: flex;
+    gap: tokens.$space-m;
+  }
+}

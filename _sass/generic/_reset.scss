@@ -1,0 +1,15 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+// Lists carry their own markers, where they have any
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

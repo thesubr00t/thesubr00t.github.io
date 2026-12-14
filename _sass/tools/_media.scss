@@ -1,0 +1,13 @@
+@use "sass:map";
+@use "../settings" as tokens;
+
+// Styles for screens at least as wide as the named breakpoint
+@mixin from($name) {
+  @if not map.has-key(tokens.$breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use one of: #{map.keys(tokens.$breakpoints)}.";
+  }
+
+  @media (width >= #{map.get(tokens.$breakpoints, $name)}) {
+    @content;
+  }
+}

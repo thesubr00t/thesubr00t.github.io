@@ -1,0 +1,19 @@
+// Colours. The page gets them as CSS custom properties (see generic/root), used as var(--red).
+$colors: (
+  "paper": #f6f1ea,
+  "ink": #171213,
+  "muted": #5a4f4b,
+  "cut": #766a65,
+  "rule": #d9cfc4,
+  "red": #b5122b,
+  // The hand-written ™ over the buzzword
+  "pen-blue": #2453c4,
+  // On the dark example box: its labels, and a lighter red that keeps its contrast
+  "muted-on-ink": #b9aca6,
+  "red-on-ink": #ff5a6e,
+);
+
+$fonts: (
+  "sans": ("Bricolage Grotesque", system-ui, sans-serif),
+  "mono": ("Fira Code", ui-monospace, monospace),
+);

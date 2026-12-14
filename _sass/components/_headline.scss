@@ -1,58 +1,20 @@
-@use "tokens";
-@use "pen";
+@use "../settings" as tokens;
+@use "../tools";
 
-// The top of each page: the kicker under the header, then the headline and lead sentence
+// The home page headline: the "simple" button and what it adds,
+// the crossed-out buzzword with its ™, and the button's two animations
 
 // Where the "simple" button hangs from: its top-left corner
 $pivot: 3% 10%;
-
-.intro {
-  padding-block: tokens.$space-xl tokens.$section-gap;
-}
-
-.kicker {
-  margin: tokens.$space-group auto 0;
-  @include tokens.label;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(46px, 11.4vw, 140px);
-  @include tokens.display;
-
-  // Crossed-out words get a pen stroke; data-stroke gives neighbouring words a different one
-  del,
-  .is-cut {
-    @include pen.strike;
-  }
-
-  .is-cut {
-    color: var(--cut);
-  }
-
-  [data-stroke="2"] {
-    @include pen.stroke(2);
-  }
-
-  [data-stroke="3"] {
-    @include pen.stroke(3);
-  }
-}
 
 .add {
   color: var(--red);
 }
 
-.nowrap {
-  white-space: nowrap;
-}
-
 // Keeps each crossed-out phrase whole, except on the narrowest phones where it can't fit
 .phrase {
-  white-space: nowrap;
-
-  @media (max-width: 359px) {
-    white-space: normal;
+  @include tools.from(narrow) {
+    white-space: nowrap;
   }
 }
 
@@ -70,7 +32,7 @@ h1 {
   height: 0.26em;
   transform: rotate(-6deg);
   fill: none;
-  stroke: #2453c4;
+  stroke: var(--pen-blue);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -79,7 +41,7 @@ h1 {
 // The "simple" button in the home page headline
 #simple {
   // How far the word hangs: less on phones, where the next line is closer
-  --hang: 4deg;
+  --hang: 3deg;
 
   font: inherit;
   letter-spacing: inherit;
@@ -92,8 +54,8 @@ h1 {
   // Lifting the word straight, on hover or once tapped
   transition: transform 0.25s ease-out;
 
-  @media (max-width: tokens.$mobile) {
-    --hang: 3deg;
+  @include tools.from(tablet) {
+    --hang: 4deg;
   }
 
   // A solid line shows the word reacts
@@ -144,19 +106,6 @@ h1 {
       transition: transform 0.25s ease-out;
     }
   }
-}
-
-.lead {
-  max-width: 720px;
-  margin: tokens.$space-l 0 0;
-  font-size: clamp(24px, 2.4vw, 30px);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-// The way out of the 404 page, under its lead
-.back {
-  margin: tokens.$space-m 0 0;
 }
 
 // The wiggle takes the first 0.6s of each 2s cycle; the rest is a pause

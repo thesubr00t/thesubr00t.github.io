@@ -1,0 +1,18 @@
+@use "../tools";
+
+// On phones, a part marked own-line goes under the rest, without the " · " before it:
+// the location in the kicker, the "since" line in the footer
+.sep:has(+ .own-line) {
+  display: none;
+}
+
+.own-line {
+  display: block;
+}
+
+@include tools.from(tablet) {
+  .sep:has(+ .own-line),
+  .own-line {
+    display: inline;
+  }
+}

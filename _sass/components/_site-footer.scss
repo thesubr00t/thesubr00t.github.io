@@ -1,0 +1,8 @@
+@use "../settings" as tokens;
+
+// The copyright line at the bottom of every page
+footer.wrap {
+  padding-block: tokens.$space-m;
+  font: #{tokens.$text-footer}/1.6 var(--mono);
+  color: var(--muted);
+}

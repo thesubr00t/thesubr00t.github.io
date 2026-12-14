@@ -1,0 +1,6 @@
+@use "../settings" as tokens;
+
+// The way out of the 404 page, under its lead
+.back {
+  margin: tokens.$space-m 0 0;
+}
